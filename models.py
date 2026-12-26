@@ -1,6 +1,4 @@
-import json
 import os
-import pandas as pd
 from dotenv import load_dotenv
 from openai import OpenAI
 from anthropic import Anthropic
@@ -74,7 +72,7 @@ def ask_claude(system, user):
 # Ollama function caller
 def ask_ollama(system, user):
     response = ollama.chat.completions.create(
-        model="llama3.2:latest",
+        model="qwen3:8b",
         messages = [{"role": "system", "content": system},
             {"role": "user", "content": user}
             ]
